@@ -1,0 +1,675 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <meta
+      name="description"
+      content="The Unreached — A digital journal of places not yet reached. By Sofia Ramos."
+    />
+    <title>The Unreached</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Shippori+Mincho+B1:wght@400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Serif+Display:ital@0;1&family=Spectral:ital,wght@0,300;1,300&family=Mitr:wght@300;400&family=Cormorant:ital,wght@0,300;0,400;1,300;1,400&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root{--night:#07080b;--surface:#101116;--s2:#181a22;--border:rgba(255,255,255,.054);--b2:rgba(255,255,255,.09);--text:#ddd8cc;--t2:#7a7568;--t3:#3e3c38;--fm:'Space Mono',monospace;--fb:'Cormorant',Georgia,serif;--eg:#9ec4de;--nav:44px;}
+      *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+      html{cursor:none;}
+      body{background:var(--night);color:var(--text);font-family:var(--fb);-webkit-font-smoothing:antialiased;overflow:hidden;}
+      button,a{font-family:inherit;background:none;border:none;cursor:none;color:inherit;text-decoration:none;}
+      img{display:block;}
+      @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;}}
+      body::after{content:'';position:fixed;inset:-50%;width:200%;height:200%;pointer-events:none;z-index:9000;opacity:.035;mix-blend-mode:overlay;animation:grain .45s steps(1) infinite;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+      @keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-2%,-1%)}50%{transform:translate(1%,2%)}75%{transform:translate(-1%,1%)}100%{transform:translate(2%,-2%)}}
+      #cd,#cr{position:fixed;pointer-events:none;z-index:9999;border-radius:50%;transform:translate(-50%,-50%);}
+      #cd{width:5px;height:5px;background:var(--eg);transition:background .5s,transform .15s;}
+      #cr{width:28px;height:28px;border:1px solid rgba(158,196,222,.28);transition:width .22s,height .22s,border-color .22s;}
+      body.ch #cr{width:44px;height:44px;border-color:var(--eg);}
+      body.ch #cd{transform:translate(-50%,-50%) scale(1.4);}
+      @media(hover:none){#cd,#cr{display:none;}html{cursor:auto;}}
+      nav{position:fixed;top:0;left:0;right:0;z-index:800;height:var(--nav);background:rgba(7,8,11,.92);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 clamp(1rem,3vw,2rem);gap:1rem;}
+      .nav-logo{font-family:var(--fb);font-size:.95rem;font-weight:300;font-style:italic;color:var(--t2);margin-right:auto;}
+      .nav-vol{font-family:var(--fm);font-size:.45rem;color:var(--t3);letter-spacing:.14em;margin-left:.3rem;}
+      #nav-dt{font-family:var(--fm);font-size:.5rem;color:var(--eg);letter-spacing:.08em;opacity:0;transition:opacity .4s;}
+      #nav-dt.on{opacity:1;}
+      .nwc{font-family:var(--fm);font-size:.48rem;color:var(--t3);letter-spacing:.1em;display:flex;align-items:center;gap:.35rem;transition:color .3s;}
+      .nwc.lit{color:var(--eg);}
+      .nc{font-family:var(--fm);font-size:.48rem;color:var(--t3);letter-spacing:.08em;display:flex;align-items:center;gap:.3rem;transition:color .3s;}
+      .nc.on{color:var(--eg);}
+      .ncf{font-size:.65rem;line-height:1;}
+      @media(max-width:700px){.nc-wrap{display:none;}}
+      @media(max-width:420px){.nav-vol{display:none;}}
+      #toast{position:fixed;bottom:1.8rem;left:50%;transform:translateX(-50%) translateY(6px);font-family:var(--fm);font-size:.48rem;letter-spacing:.14em;text-transform:uppercase;background:var(--s2);border:1px solid var(--b2);color:var(--t2);padding:.45rem 1.1rem;border-radius:3px;z-index:9500;opacity:0;transition:opacity .3s,transform .3s;pointer-events:none;white-space:nowrap;}
+      #toast.on{opacity:1;transform:translateX(-50%) translateY(0);}
+      #cover{position:fixed;inset:0;z-index:600;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:calc(var(--nav) + 2rem) clamp(1.5rem,5vw,3rem) 2rem;background:var(--night);transition:opacity .65s ease,transform .65s ease;}
+      #cover.out{opacity:0;transform:scale(1.03);pointer-events:none;}
+      .cv-amb{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 60% 50% at 80% 90%,rgba(80,130,200,.055) 0%,transparent 65%),radial-gradient(ellipse 40% 60% at 15% 15%,rgba(196,144,58,.025) 0%,transparent 55%);animation:cbr 8s ease-in-out infinite alternate;}
+      @keyframes cbr{from{opacity:.5}to{opacity:1}}
+      .cv-title{font-family:var(--fb);font-size:clamp(4rem,13vw,12rem);font-weight:300;line-height:.88;letter-spacing:-.025em;margin-bottom:1.2rem;position:relative;z-index:1;}
+      .cv-title em{font-style:italic;color:rgba(221,216,204,.2);}
+      .cv-sub{font-family:var(--fm);font-size:.54rem;color:var(--t3);letter-spacing:.18em;text-transform:uppercase;margin-bottom:.5rem;position:relative;z-index:1;}
+      .cv-stats{font-family:var(--fm);font-size:.48rem;color:var(--t3);letter-spacing:.14em;margin-bottom:2.5rem;position:relative;z-index:1;}
+      .cv-cta{display:inline-flex;align-items:center;gap:.8rem;font-family:var(--fm);font-size:.56rem;color:var(--t2);letter-spacing:.16em;text-transform:uppercase;padding:.55rem 0;border-bottom:1px solid var(--b2);transition:color .2s,border-color .2s;position:relative;z-index:1;}
+      .cv-cta:hover{color:var(--text);border-color:var(--t2);}
+      .cv-arr{transition:transform .2s;}
+      .cv-cta:hover .cv-arr{transform:translateX(4px);}
+      #grid{position:fixed;inset:0;top:var(--nav);z-index:500;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);opacity:0;pointer-events:none;transition:opacity .5s ease;}
+      #grid.on{opacity:1;pointer-events:all;}
+      .card{position:relative;overflow:hidden;border-right:1px solid var(--border);border-bottom:1px solid var(--border);}
+      .card:nth-child(3n){border-right:none;}
+      .card:nth-child(n+4){border-bottom:none;}
+      .card-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.22) saturate(.45);transition:filter 1.1s ease,transform 1.1s ease;}
+      .card:hover .card-photo{filter:brightness(.38) saturate(.68);transform:scale(1.04);}
+      .card-grad{position:absolute;inset:0;background:linear-gradient(to top,rgba(7,8,11,.92) 0%,rgba(7,8,11,.15) 60%,transparent 100%);}
+      .card-bar{position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--ceg,#9ec4de);transform:scaleX(0);transform-origin:left;transition:transform .45s ease;}
+      .card:hover .card-bar{transform:scaleX(1);}
+      .card-inner{position:absolute;inset:0;padding:clamp(.9rem,2vw,1.6rem);display:flex;flex-direction:column;justify-content:space-between;}
+      .card-top{display:flex;justify-content:space-between;align-items:flex-start;}
+      .card-n{font-family:var(--fm);font-size:.48rem;color:rgba(255,255,255,.28);letter-spacing:.14em;}
+      .card-dot{width:6px;height:6px;border-radius:50%;background:var(--ceg,#9ec4de);opacity:.65;flex-shrink:0;}
+      .card-km{font-family:var(--fm);font-size:.44rem;color:rgba(255,255,255,.22);letter-spacing:.1em;margin-bottom:.4rem;}
+      .card-city{line-height:.9;letter-spacing:-.015em;font-weight:400;color:var(--text);}
+      .card-meta{display:flex;justify-content:space-between;align-items:flex-end;margin-top:.45rem;}
+      .card-ctry{font-family:var(--fm);font-size:.44rem;color:rgba(255,255,255,.22);letter-spacing:.09em;}
+      .card-time{font-family:var(--fm);font-size:.48rem;color:var(--ceg,#9ec4de);letter-spacing:.08em;opacity:.55;transition:opacity .3s;}
+      .card:hover .card-time{opacity:1;}
+      #ov{position:fixed;inset:0;top:var(--nav);z-index:700;display:flex;flex-direction:column;background:var(--night);transform:translateY(100%);transition:transform .6s cubic-bezier(.16,1,.3,1);overflow:hidden;}
+      #ov.open{transform:translateY(0);}
+      #ov.pm #ov-body{opacity:0;pointer-events:none;transition:opacity .3s;}
+      #ov.pm #ov-hero{flex:1 1 100%;}
+      #ov-hero{flex:0 0 clamp(260px,48vh,540px);position:relative;overflow:hidden;background:#04050a;transition:flex .45s ease;}
+      #ov-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.42) saturate(.62);transition:filter 1.4s ease,transform .08s ease;will-change:transform;}
+      #ov-grad{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,8,11,.65) 0%,transparent 28%,transparent 52%,var(--night) 100%);}
+      #ov-atm{position:absolute;inset:0;pointer-events:none;transition:background .6s;}
+      .ov-vig{position:absolute;inset:0;background:radial-gradient(ellipse 100% 100% at 50% 50%,transparent 40%,rgba(0,0,0,.38) 100%);}
+      #ov-cap{position:absolute;bottom:clamp(1rem,2.5vw,2rem);left:clamp(1rem,3vw,2.2rem);font-family:var(--fm);font-size:.48rem;color:rgba(255,255,255,.38);letter-spacing:.14em;text-transform:uppercase;line-height:2.2;}
+      #ov-btime{position:absolute;top:clamp(.8rem,2vw,1.4rem);right:clamp(1rem,3vw,2.2rem);font-family:var(--fm);font-size:.48rem;color:var(--eg);opacity:.4;letter-spacing:.1em;}
+      #ov-bdist{position:absolute;bottom:clamp(1rem,2.5vw,2rem);right:clamp(1rem,3vw,2.2rem);font-family:var(--fm);font-size:.44rem;color:rgba(255,255,255,.22);letter-spacing:.1em;}
+      #ov-ctrl{position:absolute;top:0;left:0;right:0;z-index:20;height:50px;display:flex;align-items:center;padding:0 clamp(.8rem,2.5vw,1.8rem);gap:.6rem;}
+      #ov-close{width:32px;height:32px;border-radius:50%;border:1px solid var(--b2);color:var(--t2);font-size:.85rem;display:flex;align-items:center;justify-content:center;margin-right:auto;flex-shrink:0;transition:all .2s;}
+      #ov-close:hover{border-color:var(--text);color:var(--text);background:rgba(255,255,255,.06);}
+      .ctrl{font-family:var(--fm);font-size:.46rem;color:var(--t3);letter-spacing:.12em;text-transform:uppercase;padding:.28rem .58rem;border:1px solid transparent;border-radius:3px;white-space:nowrap;transition:all .2s;flex-shrink:0;}
+      .ctrl:hover{color:var(--t2);border-color:var(--b2);}
+      .ctrl.on{color:var(--eg);border-color:rgba(158,196,222,.28);}
+      #ov-wish.wished{color:#d07070;border-color:rgba(200,100,100,.28);}
+      #ov-body{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--b2) transparent;transition:opacity .3s;}
+      #ov-body::-webkit-scrollbar{width:3px;}
+      #ov-body::-webkit-scrollbar-thumb{background:var(--b2);border-radius:2px;}
+      .bl{border-top:1px solid var(--border);}
+      .blw{max-width:1140px;margin:0 auto;padding:clamp(2rem,4vw,3.5rem) clamp(1.2rem,3.5vw,2.5rem);}
+      .ov-eh{padding:clamp(2rem,4vw,3.5rem) clamp(1.2rem,3.5vw,2.5rem) 0;max-width:1140px;margin:0 auto;}
+      .ov-enum{font-family:var(--fm);font-size:.5rem;color:var(--t3);letter-spacing:.16em;text-transform:uppercase;margin-bottom:1.1rem;}
+      .ov-city{line-height:.86;letter-spacing:-.02em;font-weight:400;}
+      .ov-nat{display:block;font-size:.38em;font-style:italic;color:var(--eg);opacity:.5;margin-top:.4rem;font-weight:300;}
+      .ov-coord{font-family:var(--fm);font-size:.5rem;color:var(--eg);letter-spacing:.06em;margin:.7rem 0 1rem;}
+      .ov-tag{display:inline-block;font-family:var(--fm);font-size:.44rem;letter-spacing:.12em;text-transform:uppercase;padding:.18rem .55rem;border-radius:2px;border:1px solid var(--b2);color:var(--t3);margin-bottom:.5rem;}
+      .ov-tag.wr{color:var(--eg);border-color:rgba(158,196,222,.22);}
+      .ts-wrap{padding:clamp(1.2rem,3vw,2rem) clamp(1.2rem,3.5vw,2.5rem);max-width:1140px;margin:0 auto;}
+      .ts-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;}
+      .ts-lbl{font-family:var(--fm);font-size:.5rem;color:var(--t3);letter-spacing:.14em;text-transform:uppercase;}
+      .ts-val{font-family:var(--fm);font-size:.55rem;color:var(--eg);letter-spacing:.08em;}
+      input[type=range].ts{width:100%;-webkit-appearance:none;height:2px;background:var(--b2);border-radius:1px;outline:none;}
+      input[type=range].ts::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:var(--eg);cursor:pointer;transition:transform .15s;}
+      input[type=range].ts::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--eg);border:none;cursor:pointer;}
+      input[type=range].ts:hover::-webkit-slider-thumb{transform:scale(1.35);}
+      .ts-desc{font-family:var(--fm);font-size:.44rem;color:var(--t3);letter-spacing:.1em;margin-top:.7rem;min-height:1rem;transition:color .4s;}
+      .ov-spread{display:grid;grid-template-columns:1fr 1fr;}
+      .ov-sc{padding:clamp(2rem,4vw,3.5rem) clamp(1.2rem,3.5vw,2.5rem);}
+      .ov-sc:first-child{border-right:1px solid var(--border);}
+      .ov-hl{font-size:clamp(1.4rem,2.5vw,2.2rem);font-weight:400;font-style:italic;line-height:1.22;letter-spacing:-.01em;margin-bottom:1.4rem;}
+      .ov-bd{font-size:clamp(.93rem,1.3vw,1.05rem);font-weight:300;color:var(--t2);line-height:1.95;}
+      .ov-bd p{margin-bottom:1.1rem;}
+      .ov-bd p:last-child{margin:0;}
+      .ov-fq{border-left:1px solid var(--eg);padding-left:1.2rem;margin-bottom:2rem;}
+      .ov-fl{font-family:var(--fm);font-size:.46rem;color:var(--eg);opacity:.6;letter-spacing:.16em;text-transform:uppercase;margin-bottom:.65rem;}
+      .ov-ft{font-size:clamp(.9rem,1.2vw,1.01rem);font-style:italic;font-weight:300;color:var(--t2);line-height:1.72;}
+      .ov-det{display:grid;grid-template-columns:1fr 1fr;gap:1.3rem;}
+      .ov-dk{font-family:var(--fm);font-size:.46rem;color:var(--t3);letter-spacing:.16em;text-transform:uppercase;margin-bottom:.22rem;}
+      .ov-dv{font-size:.88rem;font-weight:400;color:var(--t2);}
+      .gal-lbl{font-family:var(--fm);font-size:.5rem;color:var(--t3);letter-spacing:.16em;text-transform:uppercase;max-width:1140px;margin:0 auto 1.1rem;}
+      .gal-strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;cursor:grab;user-select:none;padding:0 clamp(1.2rem,3.5vw,2.5rem) .3rem;}
+      .gal-strip:active{cursor:grabbing;}
+      .gal-strip::-webkit-scrollbar{display:none;}
+      .gi{flex:0 0 210px;width:210px;scroll-snap-align:start;}
+      .gimg{width:210px;height:210px;object-fit:cover;filter:brightness(.65) saturate(.72);transition:filter .3s;border-radius:1px;}
+      .gimg:hover{filter:brightness(.88) saturate(.9);}
+      .gcap{font-family:var(--fm);font-size:.42rem;color:var(--t3);letter-spacing:.1em;text-transform:uppercase;margin-top:.5rem;width:210px;line-height:1.8;}
+      @media(max-width:480px){.gi,.gimg{flex:0 0 155px;width:155px;height:155px;}.gcap{width:155px;}}
+      .wl{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));}
+      .wl li{font-size:clamp(.87rem,1.28vw,1.07rem);font-weight:300;font-style:italic;color:var(--t2);padding:.76rem 0;border-bottom:1px solid var(--border);transition:color .2s,padding-left .2s;}
+      .wl li:hover{color:var(--text);padding-left:.32rem;}
+      .frag-wrap{display:flex;flex-direction:column;gap:.9rem;}
+      .frag-p{font-family:var(--fm);font-size:.48rem;color:var(--t2);letter-spacing:.1em;line-height:1.9;}
+      textarea.fta{width:100%;background:transparent;border:none;border-bottom:1px solid var(--b2);color:var(--text);font-family:var(--fb);font-size:clamp(.93rem,1.28vw,1.05rem);font-style:italic;font-weight:300;line-height:1.8;padding:.4rem 0;resize:none;outline:none;min-height:72px;transition:border-color .2s;}
+      textarea.fta::placeholder{color:var(--t3);}
+      textarea.fta:focus{border-color:var(--eg);}
+      .frag-row{display:flex;justify-content:space-between;align-items:center;}
+      .fsave{font-family:var(--fm);font-size:.46rem;color:var(--eg);letter-spacing:.13em;text-transform:uppercase;padding:.28rem .65rem;border:1px solid rgba(158,196,222,.22);border-radius:2px;transition:all .2s;}
+      .fsave:hover{background:rgba(158,196,222,.07);}
+      .fat{font-family:var(--fm);font-size:.42rem;color:var(--t3);letter-spacing:.1em;opacity:0;transition:opacity .3s;}
+      .fat.on{opacity:1;}
+      .next-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;}
+      .next-card{text-align:left;padding:.75rem;border:1px solid var(--border);border-radius:4px;background:transparent;transition:background .2s,border-color .2s;}
+      .next-card:hover{background:rgba(255,255,255,.04);border-color:var(--b2);}
+      .next-card-n{font-family:var(--fm);font-size:.42rem;color:var(--t3);letter-spacing:.1em;margin-bottom:.28rem;}
+      .next-card-city{font-size:1rem;font-weight:400;color:var(--t2);transition:color .2s;}
+      .next-card:hover .next-card-city{color:var(--text);}
+      @media(max-width:680px){.ov-spread{grid-template-columns:1fr;}.ov-sc:first-child{border-right:none;border-bottom:1px solid var(--border);}}
+      @media(max-width:768px){
+        #grid{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(3,1fr);}
+        .card:nth-child(3n){border-right:1px solid var(--border);}
+        .card:nth-child(2n){border-right:none;}
+        .card:nth-child(n+4){border-bottom:1px solid var(--border);}
+        .card:nth-child(n+5){border-bottom:none;}
+        .card:last-child{border-bottom:none;}
+      }
+      @media(max-width:500px){.card-city{font-size:clamp(1.1rem,6.5vw,2rem) !important;}#ov-hero{flex:0 0 clamp(220px,40vh,380px);}}
+    </style>
+  </head>
+  <body>
+    <div id="cd"></div>
+    <div id="cr"></div>
+    <div id="toast"></div>
+    <nav>
+      <span class="nav-logo"
+        >The Unreached<span class="nav-vol"> · Vol.01</span></span
+      >
+      <span id="nav-dt"></span>
+      <div class="nc-wrap" style="display:flex;gap:.8rem;align-items:center;">
+        <div class="nc on" id="nc0">
+          <span class="ncf">🇯🇵</span><span class="nt">—</span>
+        </div>
+        <div class="nc" id="nc1">
+          <span class="ncf">🇫🇷</span><span class="nt">—</span>
+        </div>
+        <div class="nc" id="nc5">
+          <span class="ncf">🏴󠁧󠁢󠁳󠁣󠁴󠁿</span><span class="nt">—</span>
+        </div>
+        <div class="nc" id="nc2">
+          <span class="ncf">🇺🇸</span><span class="nt">—</span>
+        </div>
+        <div class="nc" id="nc3">
+          <span class="ncf">🇳🇿</span><span class="nt">—</span>
+        </div>
+        <div class="nc" id="nc4">
+          <span class="ncf">🇹🇭</span><span class="nt">—</span>
+        </div>
+      </div>
+      <span class="nwc" id="nwc"
+        ><span id="wico">♡</span><span id="wcnt">0</span> wishlisted</span
+      >
+    </nav>
+    <div id="cover">
+      <div class="cv-amb"></div>
+      <h1 class="cv-title" id="cvt">The<br /><em>Un</em>reached</h1>
+      <p class="cv-sub">A digital journal of places not yet reached</p>
+      <p class="cv-stats" id="cvs">
+        Vol. 01 · 2026 · 6 destinations · all written
+      </p>
+      <button class="cv-cta" id="explore">
+        Explore destinations <span class="cv-arr">→</span>
+      </button>
+    </div>
+    <div id="grid"></div>
+    <div id="ov" aria-hidden="true">
+      <div id="ov-hero">
+        <img id="ov-img" alt="" loading="eager" />
+        <div id="ov-grad"></div>
+        <div id="ov-atm"></div>
+        <div class="ov-vig"></div>
+        <p id="ov-cap"></p>
+        <p id="ov-btime"></p>
+        <p id="ov-bdist"></p>
+      </div>
+      <div id="ov-ctrl">
+        <button id="ov-close" aria-label="Close">✕</button>
+        <button class="ctrl" id="ov-pm">⊙ Photo</button>
+        <button class="ctrl" id="ov-wish">♡ Wishlist</button>
+        <button class="ctrl" id="ov-snd">♫ Sound</button>
+      </div>
+      <div id="ov-body"></div>
+    </div>
+    <script>
+      'use strict';
+      /* ── TIME DATA BUILDER ── */
+      function bTD(dest){
+        const p=dest.tdb;
+        return dest.tds.map((desc,h)=>{
+          let br,sat,hu;
+          if(h<5||h>=22){br=p.nb+(h<5?h*.003:0);sat=.44;hu=p.nH;}
+          else if(h<8){const t=(h-5)/3;br=p.nb+t*(p.dab-p.nb);sat=.5+t*.16;hu=p.daH;}
+          else if(h<17){const t=(h-8)/9;br=p.dab+Math.sin(t*Math.PI)*(p.db-p.dab);sat=.78+t*.08;hu=p.dH;}
+          else{const t=(h-17)/5;br=p.db-t*(p.db-p.eb);sat=.78-t*.12;hu=p.eH;}
+          return{desc,br:+Math.min(.72,Math.max(.22,br)).toFixed(2),sat:+Math.min(1,Math.max(.4,sat)).toFixed(2),hu:Math.round(hu)};
+        });
+      }
+
+      /* ── DESTINATION DATA ── */
+      const D=[
+      {id:'tokyo',n:'01',city:'Tokyo',nat:'東京',ctry:'Japan',flag:'🇯🇵',nc:'nc0',
+       font:"'Shippori Mincho B1',serif",eg:'#9ec4de',ew:'#c4903a',
+       tz:'Asia/Tokyo',lat:35.6762,lng:139.6503,coord:"35°41'N · 139°41'E",
+       photo:'https://images.unsplash.com/photo-1542051841857-5f90071e7989?q=80&w=1740&auto=format&fit=crop&ixlib=rb-4.1.0',
+       gallery:[
+        {src:'https://images.unsplash.com/photo-1630615088688-9d62f18a41fc?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.1.0',cap:'Neon and narrow lanes'},
+        {src:'https://plus.unsplash.com/premium_photo-1666700698920-d2d2bba589f8?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.1.0',cap:'The city in motion'},
+        {src:'https://images.unsplash.com/photo-1532274804934-6572ef1581e9?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.1.0',cap:'Shibuya · before it empties'},
+        {src:'https://images.unsplash.com/photo-1547981609-ad4e1dde4d41?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.1.0',cap:'City glow · in between'},
+       ],
+       hl:"The city that forgets you're there.",
+       body:["Not the Tokyo of crossings and neon. Not the Shibuya screenshot, not the cherry blossom postcard. The other one — at 5am in Shimokitazawa when the trains haven't started and a jazz bar on Kitazawa-dori has left its door open by accident.",
+             "Vending machine light is the only warm thing on the street. Everything smells like rain that stopped two hours ago. You are the only person awake in a city of fourteen million. That specific silence — full but not empty — is what I want.",
+             "I've seen it in frames from anime I can't name. In stills from films I watched at 2am. I've been collecting versions of it for years without knowing that's what I was doing."],
+       fq:'"The jazz bar on the corner leaves its door open. You can hear it from half a block away. You don\'t go in. You just stand there for a while."',
+       det:{District:'Shimokitazawa',Hour:'05:00–06:30',Season:'Late autumn',Temp:'8°C · overcast',Sound:'Distant trains, jazz',Light:'Vending machine blue'},
+       wants:['The 5am streets of Shimokitazawa','A ramen shop with no English menu','Cherry blossoms in the rain','Vending machines in narrow alleys','A market before it opens','Snow, if the timing is right','Trains running exactly on time','A convenience store at 3am','Autumn leaves in a temple garden','The view from a ryokan window'],
+       af:110,tdb:{nb:.28,nH:210,dab:.38,daH:20,db:.62,dH:-5,eb:.48,eH:18},
+       tds:['Midnight · The city breathes alone','1am · Neon still alive somewhere','2am · Last trains stopped hours ago','3am · Convenience store glow only','4am · Something is about to happen','5am · The moment this was written for','6am · First trains starting up','7am · The city wakes reluctantly','8am · Rush hour beginning','9am · Crowds everywhere','10am · Tourist and locals collide','11am · Bright and relentless','Noon · Queue for every ramen spot','1pm · Afternoon light slanting in','2pm · Slow humid afternoon','3pm · Golden hour arriving','4pm · Warm light on everything','5pm · Rush hour again','6pm · Blue hour begins','7pm · Dinner crowds, neon warming up','8pm · The city finds its rhythm','9pm · Neon at full brightness','10pm · Late night energy','11pm · Slowly winding down']},
+
+      {id:'paris',n:'02',city:'Paris',nat:null,ctry:'France',flag:'🇫🇷',nc:'nc1',
+       font:"'Playfair Display',serif",eg:'#d4a85a',ew:'#a07030',
+       tz:'Europe/Paris',lat:48.8566,lng:2.3522,coord:"48°51'N · 2°21'E",
+       photo:'https://images.unsplash.com/photo-1571874712025-802b31c815d7?q=80&w=1746&auto=format&fit=crop&ixlib=rb-4.1.0',
+       gallery:[
+        {src:'https://images.unsplash.com/photo-1551634979-2b11f8c946fe?q=80&w=774&auto=format&fit=crop&ixlib=rb-4.1.0',cap:'The Louvre, Paris'},
+        {src:'https://images.unsplash.com/photo-1471623432079-b009d30b6729?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.1.0',cap:'Montmartre'},
+        {src:'https://images.unsplash.com/photo-1595540089942-545def48cf3e?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.1.0',cap:'Arc de Triomphe'},
+        {src:'https://images.unsplash.com/photo-1722409723439-6fb7baf7cde4?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.1.0',cap:'Jardin du Luxembourg'},
+        {src:'https://images.unsplash.com/photo-1562014920-d7a505a41dd8?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.1.0',cap:'Canal Saint-Martin'},
+        {src:'https://images.unsplash.com/photo-1562788626-36ce2e407a4e?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.1.0',cap:'Champs-Élysées'},
+       ],
+       hl:"The city that exists between the postcards.",
+       body:["Not the Eiffel Tower at sunset. Not the café-with-croissant Instagram story. The Paris that lives in between — the stone courtyard glimpsed through an open gate on a Tuesday morning, the Métro station that smells like warm bread from somewhere you cannot identify.",
+             "I've watched it in French films where the cinematographer falls in love with light moving across cobblestones after rain. Read it in books where the city is itself a character — indifferent, beautiful without trying. I want to be ignored by Paris. That's the specific thing.",
+             "Canal Saint-Martin in autumn when the leaves are turning and nobody is performing happiness. A boulangerie before 7am. The Jardin du Luxembourg on a Tuesday when only old men play pétanque and nobody is watching."],
+       fq:'"The Seine looks silver instead of brown at 7am. You\'re the only one who knows because you\'re the only one awake."',
+       det:{District:'Left Bank',Hour:'07:00–08:30',Season:'Late autumn',Temp:'11°C · overcast',Sound:'Pigeons, a violin, traffic',Light:'Silver diffuse morning'},
+       wants:['The Louvre before it opens','A patisserie with no English menu','Canal Saint-Martin in autumn','The Métro at 6am','Montmartre before the tourists arrive','An old bookshop on the Left Bank','Jardin du Luxembourg on a Tuesday','Crossing the Seine at dawn','A Parisian apartment with wooden floors','The city from a rooftop at dusk'],
+       af:130.81,tdb:{nb:.27,nH:210,dab:.40,daH:22,db:.60,dH:-5,eb:.46,eH:18},
+       tds:['Midnight · Only the Seine still moves','1am · Brasseries locking up','2am · Boulevard Saint-Germain is yours','3am · The city smells like old stone','4am · Bakers starting somewhere below','5am · Light at the edge of the city','6am · First Métro, first baguettes','7am · The Seine looks silver not brown','8am · Café crème, no questions','9am · The Louvre queue forming','10am · Tourists and pigeons both arrive','11am · Jardin du Luxembourg filling','Noon · Every bistro full','1pm · Post-lunch languor sets in','2pm · Afternoon light turns golden','3pm · Montmartre at its most itself','4pm · Seine cruise boats busy','5pm · Grand boulevard rush hour','6pm · Apéritif hour begins','7pm · Dinner not yet fashionable','8pm · Now dinner is fashionable','9pm · Eiffel Tower sparkling on the hour','10pm · Couples by the water','11pm · The city decides it isn\'t finished']},
+
+      {id:'scotland',n:'03',city:'Scotland',nat:null,ctry:'Scotland',flag:'🏴󠁧󠁢󠁳󠁣󠁴󠁿',nc:'nc5',
+       font:"'IM Fell English',serif",eg:'#8ab0c8',ew:'#c4b080',
+       tz:'Europe/London',lat:56.4907,lng:-4.2026,coord:"56°49'N · 4°12'W",
+       photo:'https://images.unsplash.com/photo-1547756536-cde3673fa2e5?q=80&w=1841&auto=format&fit=crop&ixlib=rb-4.1.0',
+       gallery:[
+        {src:'https://images.unsplash.com/photo-1506377585622-bedcbb027afc?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.1.0',cap:'Edinburgh, Old Town'},
+        {src:'https://images.unsplash.com/photo-1590240204005-31ce26852610?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.1.0',cap:'Perthshire in autumn'},
+        {src:'https://images.unsplash.com/photo-1518386943617-2f959159d0c7?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.1.0',cap:'Ullapool harbour'},
+        {src:'https://images.unsplash.com/photo-1561538433-276d3f8e0359?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.1.0',cap:'Loch Lomond at dawn'},
+        {src:'https://images.unsplash.com/photo-1621519604512-85ea63c15ca2?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.1.0',cap:'Glasgow, city centre'},
+        {src:'https://images.unsplash.com/photo-1594929110369-b967fd16681c?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.1.0',cap:'Inverness, the Highlands'},
+       ],
+       hl:"The country that makes silence feel ancient.",
+       body:["Not the tartan-and-bagpipes version. Not the Braveheart landscape framed for a calendar. The Scotland where mist sits in a valley as if it belongs there more than you do — where the light on a loch changes three times while you're standing in the same spot.",
+             "Highland roads with nothing on either side for forty minutes. Edinburgh's Old Town at night when the stone absorbs lamplight and you feel the weight of everything that happened on those streets. Inverness in early morning when the River Ness is barely moving.",
+             "I've wanted this specific cold — not unpleasant, just honest. The kind where your breath is visible and the world feels quieter than it should. Scotland doesn't perform its beauty. That indifference is the specific thing I want to be near."],
+       fq:'"The mist over Loch Lomond doesn\'t lift. It shifts. There\'s a difference and I want to know it firsthand."',
+       det:{Region:'Highlands & Central',Hour:'07:00–09:00',Season:'Early autumn',Temp:'9°C · mist',Sound:'Wind, distant water, nothing else',Light:'Flat grey diffuse'},
+       wants:['Loch Lomond at first light','Edinburgh Castle at night','A Highland road with no signal','Whisky from an unfamous distillery','Perthshire in full autumn colour','Glasgow\'s hidden murals','A village pub with a real fire','Ullapool harbour at low tide','Inverness on a quiet morning','The moment when the mist finally moves'],
+       af:146.83,tdb:{nb:.24,nH:215,dab:.34,daH:12,db:.52,dH:5,eb:.42,eH:18},
+       tds:['Midnight · The loch has no reflection','1am · A lighthouse somewhere blinks','2am · Even the wind has stopped','3am · The Highlands are not listening','4am · Something moves in the heather','5am · Dawn is slow coming here','6am · Mist deciding whether to stay','7am · First light over the Cairngorms','8am · A very strong tea situation','9am · Edinburgh wakes reluctantly','10am · The castle queue beginning','11am · Perthshire turning itself gold','Noon · A farmhouse lunch somewhere','1pm · Highland roads with no signal','2pm · The afternoon has its own silence','3pm · Light on lochs at this hour','4pm · The Highlands at their best','5pm · The sky becomes unreasonable','6pm · Glasgow warming up','7pm · A proper pub situation','8pm · The long northern twilight','9pm · Not yet fully dark in summer','10pm · Finally dark','11pm · Stars doing something serious']},
+
+      {id:'usa',n:'04',city:'USA',nat:null,ctry:'United States',flag:'🇺🇸',nc:'nc2',
+       font:"'DM Serif Display',serif",eg:'#8ab4cc',ew:'#e8c840',
+       tz:'America/New_York',lat:38.8951,lng:-77.0369,coord:"38°53'N · 77°02'W",
+       photo:'https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?q=80&w=1740&auto=format&fit=crop&ixlib=rb-4.1.0',
+       gallery:[
+        {src:'https://images.unsplash.com/photo-1483653364400-eedcfb9f1f88?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.1.0',cap:'New York City'},
+        {src:'https://images.unsplash.com/photo-1578249949606-334a0dd4dd8b?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.1.0',cap:'The Grand Canyon'},
+        {src:'https://images.unsplash.com/photo-1444723121867-7a241cacace9?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.1.0',cap:'Los Angeles, CA'},
+        {src:'https://images.unsplash.com/photo-1545159639-3f3534aa074e?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.1.0',cap:'San Francisco, CA'},
+        {src:'https://images.unsplash.com/photo-1742464537364-e5f58a57b300?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.1.0',cap:'Washington DC'},
+        {src:'https://images.unsplash.com/photo-1692154600992-463fa9b27abd?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.1.0',cap:'Houston, Texas'},
+       ],
+       hl:"The country that invented the feeling of going somewhere.",
+       body:["America is a scale problem. You can't contain it in a single trip. Go to New York and think you've been to America — you haven't. America is the Grand Canyon making you feel geologically irrelevant. It's the Pacific Coast Highway at sunset. It's a diner at 2am in a state you're just passing through.",
+             "I want the version that doesn't photograph well. The Houston freeway at magic hour. Washington DC on a Tuesday morning when the monuments are entirely yours. San Francisco fog swallowing the bay so completely the city appears to end at the water.",
+             "This is a country built on the idea that movement itself is the point — that the road goes somewhere meaningful and the going is what matters. I've absorbed that from films and books my whole life. I want to feel it from the inside."],
+       fq:'"Every American city is convinced it\'s the best one. That specific confidence is itself the thing worth seeing."',
+       det:{Cities:'NYC · DC · SF · LA',Hour:'All of them',Season:'Varies by state',Temp:'Depends on where',Sound:'Everything at once',Light:'Depends on the coast'},
+       wants:['New York at 6am before it starts','The Grand Canyon rim at sunrise','Pacific Coast Highway at sunset','DC monuments at night','San Francisco fog consuming the bay','A Los Angeles diner at midnight','Houston\'s skyline from the freeway','A drive through a national park','The silence of Monument Valley','A city I didn\'t plan to stop in'],
+       af:98,tdb:{nb:.28,nH:210,dab:.40,daH:20,db:.63,dH:-5,eb:.48,eH:22},
+       tds:['Midnight · Depends which coast you\'re on','1am · New York is still going','2am · Los Angeles just got started','3am · Somewhere a diner is open','4am · America is vast at 4am','5am · The coasts wake first','6am · Coffee in 50 states at once','7am · Grand Canyon at first light','8am · San Francisco fog burning off','9am · DC monuments in morning light','10am · The scale of everything becomes clear','11am · National parks at their best','Noon · The whole country stops for lunch','1pm · Pacific Coast Highway in afternoon','2pm · Somewhere in Texas it\'s very flat','3pm · That American golden hour','4pm · Los Angeles in warm light','5pm · Rush hour in every time zone','6pm · The sky goes American orange','7pm · New York doesn\'t notice the sunset','8pm · Chicago starting its night','9pm · Vegas if that\'s your thing','10pm · New York still going','11pm · The continent takes a breath']},
+
+      {id:'newzealand',n:'05',city:'New Zealand',nat:null,ctry:'New Zealand',flag:'🇳🇿',nc:'nc3',
+       font:"'Spectral',serif",eg:'#5a9a7a',ew:'#8abcdc',
+       tz:'Pacific/Auckland',lat:-40.9006,lng:174.886,coord:"40°54'S · 174°47'E",
+       photo:'https://images.unsplash.com/photo-1600208669687-f19af3638cb9?q=80&w=1740&auto=format&fit=crop&ixlib=rb-4.1.0',
+       gallery:[
+        {src:'https://images.unsplash.com/photo-1600466403153-50193d187dde?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.1.0',cap:'Queenstown'},
+        {src:'https://images.unsplash.com/photo-1589871973133-b7e4b4299345?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.1.0',cap:'Wellington harbour'},
+        {src:'https://images.unsplash.com/photo-1604367078108-3ed095682132?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.1.0',cap:'Auckland'},
+        {src:'https://images.unsplash.com/photo-1680180730599-61216c165c96?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.1.0',cap:'Rotorua'},
+        {src:'https://images.unsplash.com/photo-1707077730556-83d57d43a5ad?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.1.0',cap:'Napier'},
+        {src:'https://images.unsplash.com/photo-1702905394433-33aef7640473?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.1.0',cap:'Dunedin'},
+       ],
+       hl:"The country at the end of the world that acts like it.",
+       body:["New Zealand's problem — if you want to call it that — is that it looks like a film set. The mountains are too sharp. The lakes are too clear. The colours are too saturated. Standing in it apparently feels like standing inside someone else's dream.",
+             "I want Queenstown at first light when the Remarkables are doing whatever they do with morning. A Rotorua morning so sulfurous and strange you can't quite believe the ground is capable of that. Wellington's harbour in full wind, which is apparently always.",
+             "There's a quality to places at the edges of the world. They don't know they need to impress you. New Zealand is just like this because it's like this — and that complete indifference to its own beauty is exactly what I want to be near."],
+       fq:'"The road south of Queenstown goes further than the map suggests. I know this without having been there."',
+       det:{Islands:'North & South',Hour:'06:00–08:00',Season:'Summer · January',Temp:'17°C · clear',Sound:'Wind, birds, nothing manmade',Light:'Sharp morning gold'},
+       wants:['The Remarkables at first light','A Rotorua geothermal morning','Wellington harbour in full wind','Auckland\'s volcanic landscape','Dunedin\'s Victorian city centre','Napier\'s art deco district','A New Zealand coastal road','The Mackenzie Basin night sky','Milford Sound at any hour','A sheep station in the middle distance'],
+       af:87.31,tdb:{nb:.28,nH:200,dab:.42,daH:15,db:.65,dH:0,eb:.52,eH:20},
+       tds:['Midnight · Southern Cross visible','1am · Quieter than anywhere on earth','2am · The Milky Way is unreasonable','3am · A sheep on a hillside somewhere','4am · Something glowing in the water','5am · The Remarkables catching first light','6am · Queenstown wakes to mountains','7am · Rotorua steaming into the morning','8am · Wellington wind fully operational','9am · Auckland harbour filling with light','10am · Dunedin\'s Victorian streets','11am · Napier art deco in full sun','Noon · A very long coastline in bright light','1pm · Milford Sound showing off','2pm · The South Island at its clearest','3pm · Shadows forming on the Alps','4pm · Queenstown reflecting in the lake','5pm · Fiordland going golden','6pm · Wellington\'s Cuba Street waking','7pm · Auckland night market','8pm · Rotorua at night still steaming','9pm · Stars from a Mackenzie Basin field','10pm · Queenstown lighting itself up','11pm · The mountains will still be there']},
+
+      {id:'thailand',n:'06',city:'Thailand',nat:null,ctry:'Thailand',flag:'🇹🇭',nc:'nc4',
+       font:"'Mitr',sans-serif",eg:'#e08030',ew:'#c8a040',
+       tz:'Asia/Bangkok',lat:13.7563,lng:100.5018,coord:"13°45'N · 100°31'E",
+       photo:'https://images.unsplash.com/photo-1580327942498-53a877c6d0ce?q=80&w=1740&auto=format&fit=crop&ixlib=rb-4.1.0',
+       gallery:[
+        {src:'https://images.unsplash.com/photo-1682826556362-2c06b7ac75c5?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.1.0',cap:'Chiang Mai'},
+        {src:'https://images.unsplash.com/photo-1586820672103-2272d8490ade?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.1.0',cap:'Phuket'},
+        {src:'https://images.unsplash.com/photo-1585086814044-71b3843c05e8?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.1.0',cap:'Krabi'},
+        {src:'https://images.unsplash.com/photo-1712335865722-82b385b27ee1?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.1.0',cap:'Chonburi'},
+        {src:'https://images.unsplash.com/photo-1730815252324-c4fad2a15936?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.1.0',cap:'Koh Samui'},
+        {src:'https://images.unsplash.com/photo-1680960395754-50ab855f5d9a?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.1.0',cap:'Ayutthaya'},
+       ],
+       hl:"The country where every sense arrives at once.",
+       body:["Thailand doesn't ease you in. The heat arrives before you step outside. Then the smell — jasmine, exhaust, frangipani, something frying in oil that's been used for years and is better for it. Then the sound: tuk-tuks, temple bells, a market that started before you were awake.",
+             "I want Ayutthaya at golden hour when ancient stupas glow as if producing light from inside. Chiang Mai's night market where everything costs nothing and smells incredible. Krabi's limestone cliffs the first moment the morning sun touches them.",
+             "There is something about Buddhist architecture in direct sunlight that I've only seen in photographs. The gold appears to be impossible. I want to find out whether it actually is, or whether it just looks that way from a distance."],
+       fq:'"Wat Pho at the hour before it opens. The monks are somewhere behind it. The gold is doing that thing the gold does."',
+       det:{Regions:'North, Central, South',Hour:'06:00–08:00',Season:'Cool season · Nov',Temp:'28°C · clear',Sound:'Temple bells, market sounds',Light:'Hard tropical gold'},
+       wants:['Ayutthaya at golden hour','Chiang Mai\'s Sunday Walking Street','Krabi cliffs at first light','A Bangkok street food cart at midnight','Koh Samui before the resorts wake','The inside of a temple being cleaned','A Chonburi fishing village at dawn','Phuket before 7am','A longtail boat with nowhere to be','The exact shade of orange in monk robes at sunset'],
+       af:164.81,tdb:{nb:.30,nH:212,dab:.42,daH:15,db:.65,dH:10,eb:.50,eH:22},
+       tds:['Midnight · Bangkok never fully sleeps','1am · Night markets winding down','2am · Street food carts still open','3am · Monks beginning morning prayers','4am · Almsgiving hour approaching','5am · Monks collecting alms at dawn','6am · Temple bells, hard gold light','7am · Ayutthaya stupas at morning','8am · The heat announcing itself','9am · Chiang Mai markets at peak','10am · Krabi cliffs in white light','11am · The Gulf islands glittering','Noon · Everyone finding shade','1pm · A heavy beautiful afternoon','2pm · Nothing moves in the heat','3pm · Phuket beach turning gold','4pm · Koh Samui at its best hour','5pm · Bangkok traffic beginning','6pm · Temple gold impossible at this hour','7pm · Night markets opening everywhere','8pm · Bangkok alive','9pm · Chonburi harbour lights on','10pm · The city still warm','11pm · Jasmine garland sellers still out']},
+      ];
+
+      /* ── STATE ── */
+      const MANILA={lat:14.5995,lng:120.9842};
+      let AID=null,AC=null,ANODES=null,SND=false,PM=false;
+      let WL=new Set(JSON.parse(localStorage.getItem('ur-wl')||'[]'));
+      let NT=new Set(JSON.parse(localStorage.getItem('ur-nt')||'[]'));
+      const $=id=>document.getElementById(id);
+
+      /* ── UTILS ── */
+      function hav(a,b,c,d){const R=6371,dL=(c-a)*Math.PI/180,dO=(d-b)*Math.PI/180,x=Math.sin(dL/2)**2+Math.cos(a*Math.PI/180)*Math.cos(c*Math.PI/180)*Math.sin(dO/2)**2;return Math.round(R*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x)));}
+      function fkm(k){return k>=1000?(k/1000).toFixed(1)+'k km':k+' km';}
+      function fflt(k){return '~'+Math.round(k/800)+'h flight';}
+      function gtime(tz){const d=new Date(new Date().toLocaleString('en-US',{timeZone:tz}));return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}
+      function gfrag(id){return localStorage.getItem('ur-f-'+id)||'';}
+      function sfrag(id,t){localStorage.setItem('ur-f-'+id,t);}
+      function gfat(id){return localStorage.getItem('ur-fa-'+id)||'';}
+      function sfat(id){const d=new Date();localStorage.setItem('ur-fa-'+id,d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}));}
+      function toast(msg,dur=2200){const t=$('toast');t.textContent=msg;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),dur);}
+      function saveWL(){localStorage.setItem('ur-wl',JSON.stringify([...WL]));}
+      function updWL(){$('wcnt').textContent=WL.size;$('wico').textContent=WL.size>0?'♥':'♡';$('nwc').classList.toggle('lit',WL.size>0);}
+
+      /* ── CURSOR ── */
+      const IT='ontouchstart' in window||navigator.maxTouchPoints>0;
+      if(!IT){
+        const cd=$('cd'),cr=$('cr');let mx=0,my=0,rx=0,ry=0;
+        document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cd.style.left=mx+'px';cd.style.top=my+'px';});
+        (function ar(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;cr.style.left=rx+'px';cr.style.top=ry+'px';requestAnimationFrame(ar);})();
+        document.addEventListener('mouseover',e=>{document.body.classList.toggle('ch',!!e.target.closest('button,a,.card,.gimg,.wl li,input,textarea,.next-card'));});
+      }
+
+      /* ── SCRAMBLE ── */
+      const cvt=$('cvt'),cvtH=cvt.innerHTML;
+      const JP='アイウエオカキクケコサシスセソタチツテトナニヌネノ';
+      (function scr(){
+        const pl=cvt.textContent.trim(),dur=1200,s=performance.now();
+        cvt.textContent=pl;
+        function f(n){const p=Math.min((n-s)/dur,1),e=p<.5?2*p*p:-1+(4-2*p)*p;let o='';
+          for(let i=0;i<pl.length;i++){if(pl[i]===' '||pl[i]==='\n'){o+=pl[i];continue;}o+=i/pl.length<e?pl[i]:JP[Math.floor(Math.random()*JP.length)];}
+          if(p<1){cvt.textContent=o;requestAnimationFrame(f);}else cvt.innerHTML=cvtH;}
+        setTimeout(()=>requestAnimationFrame(f),450);
+      })();
+
+      /* ── AUDIO ── */
+      function initAC(){if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();}
+      function startAudio(dest){
+        stopAudio();if(!SND)return;initAC();const ctx=AC;
+        const mg=ctx.createGain();mg.gain.value=0;mg.connect(ctx.destination);
+        const o1=ctx.createOscillator();o1.type='sine';o1.frequency.value=dest.af;
+        const g1=ctx.createGain();g1.gain.value=.05;o1.connect(g1);g1.connect(mg);o1.start();
+        const o2=ctx.createOscillator();o2.type='triangle';o2.frequency.value=dest.af*1.5;
+        const g2=ctx.createGain();g2.gain.value=.02;o2.connect(g2);g2.connect(mg);o2.start();
+        mg.gain.linearRampToValueAtTime(.55,ctx.currentTime+2);ANODES={mg,o1,o2};
+      }
+      function stopAudio(){
+        if(!ANODES||!AC)return;
+        try{ANODES.mg.gain.linearRampToValueAtTime(0,AC.currentTime+1.4);setTimeout(()=>{try{ANODES.o1.stop();ANODES.o2.stop();}catch(e){}ANODES=null;},1500);}catch(e){ANODES=null;}
+      }
+
+      /* ── GRID ── */
+      function buildGrid(){
+        const g=$('grid');
+        g.innerHTML=D.map(d=>{
+          const km=hav(MANILA.lat,MANILA.lng,d.lat,d.lng);
+          return`<div class="card" data-id="${d.id}" style="--ceg:${d.eg};" tabindex="0" role="button" aria-label="Explore ${d.city}">
+            <img class="card-photo" src="${d.photo}" alt="${d.city}" loading="lazy" decoding="async">
+            <div class="card-grad"></div><div class="card-bar"></div>
+            <div class="card-inner">
+              <div class="card-top"><span class="card-n">${d.n}</span><span class="card-dot"></span></div>
+              <div>
+                <p class="card-km">${fkm(km)} · ${fflt(km)} from Manila</p>
+                <h2 class="card-city" style="font-family:${d.font};font-size:clamp(1.4rem,3vw,2.6rem);">${d.city}</h2>
+                <div class="card-meta"><span class="card-ctry">${d.flag} ${d.ctry}</span><span class="card-time" id="ct-${d.id}">${gtime(d.tz)}</span></div>
+              </div>
+            </div>
+          </div>`;
+        }).join('');
+        g.querySelectorAll('.card').forEach(c=>{
+          const go=()=>openOV(c.dataset.id);
+          c.addEventListener('click',go);
+          c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});
+        });
+      }
+
+      /* ── CLOCKS ── */
+      const CDEF=[
+        {id:'nc0',tz:'Asia/Tokyo'},{id:'nc1',tz:'Europe/Paris'},{id:'nc5',tz:'Europe/London'},
+        {id:'nc2',tz:'America/New_York'},{id:'nc3',tz:'Pacific/Auckland'},{id:'nc4',tz:'Asia/Bangkok'},
+      ];
+      function ticks(){
+        D.forEach(d=>{const e=$('ct-'+d.id);if(e)e.textContent=gtime(d.tz);});
+        CDEF.forEach(c=>{const e=$(`#${c.id} .nt`)||document.querySelector(`#${c.id} .nt`);if(e)e.textContent=gtime(c.tz);});
+        if(AID){const d=D.find(x=>x.id===AID);if(d){const bt=$('ov-btime');if(bt)bt.textContent=gtime(d.tz)+' local';const nt=$('nav-dt');if(nt)nt.textContent=d.flag+' '+gtime(d.tz)+' local';}}
+      }
+      setInterval(ticks,1000);
+      ticks();
+
+      /* ── WISHLIST ── */
+      function togWL(id){
+        const d=D.find(x=>x.id===id);
+        if(WL.has(id)){WL.delete(id);toast('Removed from wishlist');}else{WL.add(id);toast(d.flag+' Added to wishlist');}
+        saveWL();updWL();
+        const wb=$('ov-wish');if(wb){wb.classList.toggle('wished',WL.has(id));wb.textContent=WL.has(id)?'♥ Wishlisted':'♡ Wishlist';}
+      }
+
+      /* ── OVERLAY OPEN ── */
+      function openOV(id){
+        const dest=D.find(d=>d.id===id);if(!dest)return;
+        AID=id;PM=false;SND=false;
+        const img=$('ov-img');
+        img.src=dest.photo;img.alt=dest.city;
+        img.style.filter='brightness(.42) saturate(.62)';
+        img.style.transform='scale(1.06) translate(0,0)';
+        $('ov-atm').style.background=`radial-gradient(ellipse 55% 45% at 80% 90%,${dest.eg}1a 0%,transparent 65%)`;
+        $('ov-cap').textContent='';
+        const km=hav(MANILA.lat,MANILA.lng,dest.lat,dest.lng);
+        $('ov-btime').textContent=gtime(dest.tz)+' local';
+        $('ov-bdist').textContent=`Manila → ${dest.city}: ${fkm(km)} · ${fflt(km)}`;
+        $('nav-dt').textContent=dest.flag+' '+gtime(dest.tz)+' local';
+        $('nav-dt').classList.add('on');
+        // Highlight nav clock
+        document.querySelectorAll('.nc').forEach(nc=>nc.classList.toggle('on',nc.id===dest.nc));
+        const wb=$('ov-wish');wb.classList.toggle('wished',WL.has(id));wb.textContent=WL.has(id)?'♥ Wishlisted':'♡ Wishlist';
+        $('ov-snd').classList.remove('on');$('ov-snd').textContent='♫ Sound';
+        $('ov-pm').classList.remove('on');$('ov-pm').textContent='⊙ Photo';
+        $('ov').classList.remove('pm');
+        document.documentElement.style.setProperty('--eg',dest.eg);
+        if(!IT) $('cd').style.background=dest.eg;
+        const body=$('ov-body');
+        body.style.opacity='1';
+        body.innerHTML='';
+        body.appendChild(mkEntry(dest));
+        body.scrollTop=0;
+        $('ov').setAttribute('aria-hidden','false');
+        $('ov').classList.add('open');
+        document.body.style.overflow='hidden';
+        if(!IT){
+          $('ov').onmousemove=e=>{const x=(e.clientX/innerWidth-.5)*16,y=(e.clientY/innerHeight-.5)*7;img.style.transform=`scale(1.06) translate(${x}px,${y}px)`;};
+        }
+        const strip=body.querySelector('.gal-strip');
+        if(strip&&!IT) dragGal(strip);
+      }
+
+      /* ── OVERLAY CLOSE ── */
+      function closeOV(){
+        $('ov').classList.remove('open');$('ov').setAttribute('aria-hidden','true');
+        $('nav-dt').classList.remove('on');
+        document.querySelectorAll('.nc').forEach(nc=>nc.classList.remove('on'));
+        document.body.style.overflow='';
+        stopAudio();SND=false;PM=false;AID=null;
+        document.documentElement.style.setProperty('--eg','#9ec4de');
+        if(!IT){$('cd').style.background='#9ec4de';$('ov').onmousemove=null;}
+      }
+
+      /* ── SWITCH DEST ── */
+      function switchDest(id){
+        const body=$('ov-body');
+        body.style.transition='opacity .25s';body.style.opacity='0';
+        setTimeout(()=>{body.style.opacity='1';openOV(id);},260);
+      }
+
+      /* ── RENDER ENTRY ── */
+      function mkEntry(dest){
+        const td=bTD(dest);
+        const wrap=document.createElement('div');
+        // Header
+        const eh=document.createElement('div');eh.className='ov-eh';
+        eh.innerHTML=`<p class="ov-enum mono">Entry ${dest.n} · ${dest.ctry} · ${dest.flag}</p>
+        <h2 class="ov-city" style="font-family:${dest.font};font-size:clamp(2.8rem,8vw,7.5rem);">${dest.city}${dest.nat?`<span class="ov-nat">${dest.nat}</span>`:''}</h2>
+        <p class="ov-coord mono">${dest.coord}</p><span class="ov-tag wr">Entry written</span>`;
+        wrap.appendChild(eh);
+
+        // Time Slider
+        const tsw=document.createElement('div');tsw.className='bl';
+        const tsi=document.createElement('div');tsi.className='ts-wrap';
+        tsi.innerHTML=`<div class="ts-row"><span class="ts-lbl mono">Time of day in ${dest.city}</span><span class="ts-val mono" id="ts-v">05:00</span></div>
+        <input type="range" class="ts" id="ts-r" min="0" max="23" value="5" step="1" aria-label="Time of day">
+        <p class="ts-desc mono" id="ts-d">${td[5].desc}</p>`;
+        tsw.appendChild(tsi);wrap.appendChild(tsw);
+        const tsr=tsi.querySelector('#ts-r'),tsv=tsi.querySelector('#ts-v'),tsd=tsi.querySelector('#ts-d');
+        function applyTS(v){const t=td[v];tsv.textContent=String(v).padStart(2,'0')+':00';tsd.textContent=t.desc;$('ov-img').style.filter=`brightness(${t.br}) saturate(${t.sat}) hue-rotate(${t.hu}deg)`;}
+        tsr.addEventListener('input',()=>applyTS(parseInt(tsr.value)));
+        setTimeout(()=>applyTS(5),80);
+
+        // Spread
+        const sp=document.createElement('div');sp.className='bl';
+        sp.innerHTML=`<div class="ov-spread">
+          <div class="ov-sc">
+            <h3 class="ov-hl" style="font-family:${dest.font};">${dest.hl}</h3>
+            <div class="ov-bd">${dest.body.map(p=>`<p>${p}</p>`).join('')}</div>
+          </div>
+          <div class="ov-sc" style="display:flex;flex-direction:column;justify-content:space-between;gap:1.5rem;">
+            <div class="ov-fq"><p class="ov-fl mono">A fragment</p><p class="ov-ft" style="font-family:${dest.font};">${dest.fq}</p></div>
+            <div class="ov-det">${Object.entries(dest.det).map(([k,v])=>`<div><p class="ov-dk mono">${k}</p><p class="ov-dv">${v}</p></div>`).join('')}</div>
+          </div>
+        </div>`;
+        wrap.appendChild(sp);
+
+        // Gallery
+        const gw=document.createElement('div');gw.className='bl';
+        gw.innerHTML=`<div style="padding:2rem clamp(1.2rem,3.5vw,2.5rem) .5rem;"><p class="gal-lbl mono">Places I imagine there</p></div>
+        <div class="gal-strip">${dest.gallery.map(g=>`<figure class="gi"><img src="${g.src}" alt="${g.cap}" class="gimg" loading="lazy" decoding="async"><figcaption class="gcap mono">${g.cap}</figcaption></figure>`).join('')}</div>
+        <div style="padding:.4rem clamp(1.2rem,3.5vw,2.5rem) 0;"><p style="font-family:var(--fm);font-size:.42rem;color:var(--t3);letter-spacing:.12em;text-transform:uppercase;opacity:.45;">← drag or swipe to explore →</p></div>`;
+        wrap.appendChild(gw);
+
+        // Wants
+        const ww=document.createElement('div');ww.className='bl';
+        const wwi=document.createElement('div');wwi.className='blw';
+        wwi.innerHTML=`<p class="mono" style="font-size:.5rem;letter-spacing:.16em;margin-bottom:1.1rem;">Things I want to see there</p>
+        <ul class="wl" style="font-family:${dest.font};">${dest.wants.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+        ww.appendChild(wwi);wrap.appendChild(ww);
+
+        // Wants hover tone
+        if(!IT){
+          let wac=null;
+          wwi.querySelectorAll('.wl li').forEach(li=>{
+            li.addEventListener('mouseenter',()=>{try{
+              if(!wac)wac=new(window.AudioContext||window.webkitAudioContext)();
+              if(wac.state==='suspended')wac.resume();
+              const o=wac.createOscillator(),g=wac.createGain();
+              o.type='sine';o.frequency.value=480+Math.random()*320;
+              g.gain.setValueAtTime(.022,wac.currentTime);g.gain.exponentialRampToValueAtTime(.001,wac.currentTime+.06);
+              o.connect(g).connect(wac.destination);o.start();o.stop(wac.currentTime+.06);
+            }catch(e){}});
+          });
+        }
+
+        // Fragment
+        const fw=document.createElement('div');fw.className='bl';
+        const fwi=document.createElement('div');fwi.className='blw';
+        const sf=gfrag(dest.id),sa=gfat(dest.id);
+        fwi.innerHTML=`<div class="frag-wrap">
+          <p class="frag-p">What's YOUR version of ${dest.city}? Write something. It saves here and comes back on your next visit.</p>
+          <textarea class="fta" id="fi-${dest.id}" placeholder="Write something honest..." rows="3">${sf}</textarea>
+          <div class="frag-row">
+            <button class="fsave" id="fs-${dest.id}">Save fragment</button>
+            <span class="fat${sa?' on':''}" id="fa-${dest.id}">${sa?'Saved '+sa:''}</span>
+          </div>
+        </div>`;
+        fw.appendChild(fwi);wrap.appendChild(fw);
+        fwi.querySelector(`#fs-${dest.id}`).addEventListener('click',()=>{
+          const ta=fwi.querySelector(`#fi-${dest.id}`),txt=ta.value.trim();
+          if(!txt){toast('Write something first');return;}
+          sfrag(dest.id,txt);sfat(dest.id);
+          const fa=fwi.querySelector(`#fa-${dest.id}`);fa.textContent='Saved '+gfat(dest.id);fa.classList.add('on');
+          toast('Fragment saved ✓');
+        });
+
+        // Continue exploring
+        const nw=document.createElement('div');nw.className='bl';
+        const nwi=document.createElement('div');nwi.className='blw';
+        const others=D.filter(d=>d.id!==dest.id);
+        nwi.innerHTML=`<p class="mono" style="font-size:.5rem;letter-spacing:.16em;margin-bottom:1.2rem;">Continue exploring</p>
+        <div class="next-grid">${others.map(d=>`<button class="next-card" onclick="switchDest('${d.id}')">
+          <p class="next-card-n mono">${d.n} · ${d.flag}</p>
+          <p class="next-card-city" style="font-family:${d.font};">${d.city}</p>
+        </button>`).join('')}</div>`;
+        nw.appendChild(nwi);wrap.appendChild(nw);
+
+        return wrap;
+      }
+
+      /* ── GALLERY DRAG ── */
+      function dragGal(el){
+        let drag=false,sx=0,sl=0;
+        el.addEventListener('mousedown',e=>{drag=true;sx=e.pageX-el.offsetLeft;sl=el.scrollLeft;el.style.cursor='grabbing';});
+        document.addEventListener('mouseup',()=>{drag=false;el.style.cursor='grab';});
+        el.addEventListener('mousemove',e=>{if(!drag)return;e.preventDefault();el.scrollLeft=sl-(e.pageX-el.offsetLeft-sx)*1.5;});
+      }
+
+      /* ── CONTROLS ── */
+      $('ov-close').addEventListener('click',closeOV);
+      document.addEventListener('keydown',e=>{if(e.key==='Escape'&&AID)closeOV();});
+      $('ov-wish').addEventListener('click',()=>{if(AID)togWL(AID);});
+      $('ov-pm').addEventListener('click',()=>{
+        PM=!PM;$('ov').classList.toggle('pm',PM);
+        $('ov-pm').classList.toggle('on',PM);$('ov-pm').textContent=PM?'✕ Exit photo':'⊙ Photo';
+      });
+      $('ov-snd').addEventListener('click',()=>{
+        if(!AID)return;initAC();SND=!SND;
+        $('ov-snd').classList.toggle('on',SND);$('ov-snd').textContent=SND?'♫ Sound On':'♫ Sound';
+        const dest=D.find(d=>d.id===AID);if(SND)startAudio(dest);else stopAudio();
+      });
+
+      /* ── COVER ── */
+      $('explore').addEventListener('click',()=>{
+        $('cover').classList.add('out');
+        setTimeout(()=>$('grid').classList.add('on'),380);
+      });
+
+      /* ── INIT ── */
+      buildGrid();updWL();
+    </script>
+  </body>
+</html>
